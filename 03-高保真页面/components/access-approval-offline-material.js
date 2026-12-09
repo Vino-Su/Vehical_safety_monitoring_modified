@@ -161,6 +161,11 @@
     record.returnReason = opinion; record.currentStage = correction; record.processStatus = 'returning'; record.status = 'offline_material_correction';
     return record;
   };
+  var baseReturnTarget = F.returnTarget;
+  F.returnTarget = function (record) {
+    if (record.currentStage === review) return correction;
+    return baseReturnTarget(record);
+  };
   F.progress = function (record) {
     var steps = baseProgress(record).filter(function (item) { return !/^牌照(上传|确认|修改)$/.test(item.label); });
     if (!needsMaterial(record)) return steps;
@@ -177,7 +182,7 @@
   F.displayLogs = function (record) {
     return baseLogs(record).map(function (item) {
       if (/^牌照(上传|确认|修改)$/.test(item.title)) item.title = '线下材料回传';
-      if (item.status === '处理中' && [upload, review, correction].indexOf(record.currentStage) > -1) item.handler = record.currentStage === review ? '第三方专业管理机构' : record.company || '申请主体';
+      if (/处理中/.test(item.status) && [upload, review, correction].indexOf(record.currentStage) > -1) item.handler = record.currentStage === review ? '第三方专业管理机构' : record.company || '申请主体';
       return item;
     });
   };

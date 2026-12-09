@@ -1,0 +1,23 @@
+{
+  "url": "http://127.0.0.1:62435/03-%E9%AB%98%E4%BF%9D%E7%9C%9F%E9%A1%B5%E9%9D%A2/monitor/service/evaluation.html",
+  "verdict": "ok",
+  "title": "测试评价管理 - 智能网联汽车安全监测平台",
+  "htmlLen": 194380,
+  "bodyChildren": 5,
+  "selector": "#tab-params",
+  "selectorFound": true,
+  "selectorVisible": true,
+  "selectorCount": 1,
+  "selectorText": "指标库模板 · 已保存 T1\n去评估规则配置设置分值 →\n启用细则 29 / 29\n覆盖指标 13 / 13\n全部停用指标 0 个\n指标编码\t指标名称\t计分方式\t扣分/加分细则（启停）\t扣分归属\t细则状态\n运行合规（G2）\nR01\t电子围栏遵守\t累计扣分\t\n驶出审批划定的运营区域（车次）\n闯入系统标记的禁行区（步行街、学校限时禁入路段等）（车次）\n在系统设定的非运营时段擅自上路（车次）\n\t车辆+企",
+  "pageTextPreview": "智能网联汽车安全监测平台\n开放道路资源管理\n测试示范监管\n监测数据分析\n平台管理\n3\n系统管理员\n管\n系统管理员\n准入信息管理\n准入申请\n准入审批管理\n自定义配置\n车辆状态监控\n测试服务管理\n信息发布管理\n在线反馈管理\n电子围栏管理\n测试评价管理\n信息公开与在线反馈\n评估参数配置\n评估规则配置\n车辆评估报告\n企业评估报告\n评估报告管理\n指标库模板 · 已保存 T1\n去评估规则配置设置分值 →\n启用",
+  "errorCount": 0,
+  "errors": [],
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "screenshotError": null,
+  "domFile": null,
+  "resultFile": "D:\\claude_code_coding\\智能网联汽车安全监测平台\\.codex_tmp\\page-check\\evaluation-copy\\result.json",
+  "shotFile": null
+}

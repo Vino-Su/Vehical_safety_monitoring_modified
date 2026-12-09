@@ -203,7 +203,7 @@ function initPager(){
 
 var rules=[
   {code:'ARC-EW01-001',name:'车辆运行异常预警规则',category:'预警',type:'车辆运行异常预警',subtype:'车速剧烈突变',object:'乘用车、商用车、专用作业车',vehicleTypes:['乘用车','商用车','专用作业车'],scope:'业务类型',scopeText:'道路测试、示范应用',status:'启用',version:'V1.2',updateTime:'2026-07-01 09:30:20',critical:false,today:6,seven:42,optimize:false,core:'车辆自动驾驶运行过程中，在统计窗口内速度变化超过阈值，并通过系统连续确认后触发预警。'},
-  {code:'ARC-EW01-002',name:'车辆运行异常预警规则',category:'预警',type:'车辆运行异常预警',subtype:'加速度剧烈突变',object:'乘用车、商用车、专用作业车',vehicleTypes:['乘用车','商用车','专用作业车'],scope:'业务类型',scopeText:'道路测试、示范应用',status:'启用',version:'V1.1',updateTime:'2026-06-28 15:12:06',critical:false,today:4,seven:31,optimize:false,core:'纵向或横向加速度在持续时间内超过配置阈值时触发预警，用于识别急加速、急减速和急转向风险。'},
+  {code:'ARC-EW01-002',name:'车辆运行异常预警规则',category:'预警',type:'车辆运行异常预警',subtype:'加速度剧烈突变',object:'乘用车、商用车、专用作业车',vehicleTypes:['乘用车','商用车','专用作业车'],scope:'业务类型',scopeText:'道路测试、示范应用',status:'启用',version:'V1.1',updateTime:'2026-06-28 15:12:06',critical:false,today:4,seven:31,optimize:false,core:'纵向或横向加速度绝对值在持续时间内超过配置阈值时触发预警，用于识别急加速、急减速和急转向风险。'},
   {code:'ARC-EW01-003',name:'车辆运行异常预警规则',category:'预警',type:'车辆运行异常预警',subtype:'超时停靠',object:'功能型低速无人车、商用车',vehicleTypes:['功能型低速无人车','商用车'],scope:'业务类型',scopeText:'道路测试、示范应用、商业化试点',status:'启用',version:'V1.4',updateTime:'2026-07-06 10:26:48',critical:false,today:18,seven:126,optimize:true,core:'车辆处于低速或静止状态，位移低于阈值并超过不同场景停靠时长后触发预警。'},
   {code:'ARC-EW01-004',name:'车辆运行异常预警规则',category:'预警',type:'车辆运行异常预警',subtype:'车速超限',object:'乘用车、商用车、专用作业车、功能型低速无人车',vehicleTypes:['乘用车','商用车','专用作业车','功能型低速无人车'],scope:'业务类型',scopeText:'道路测试、示范应用、商业化试点',status:'启用',version:'V1.3',updateTime:'2026-07-03 16:05:32',critical:true,today:12,seven:98,optimize:true,core:'车辆实时速度超过道路或围栏限速，并超出配置容差且持续达到阈值时触发预警。'},
   {code:'ARC-EW01-005',name:'车辆运行异常预警规则',category:'预警',type:'车辆运行异常预警',subtype:'倒车预警',object:'功能型低速无人车',vehicleTypes:['功能型低速无人车'],scope:'业务类型',scopeText:'道路测试、示范应用',status:'停用',version:'V1.0',updateTime:'2026-06-20 11:42:15',critical:false,today:0,seven:0,optimize:false,core:'车辆处于倒挡或倒车运动状态且持续达到阈值时触发预警。'},
@@ -298,8 +298,8 @@ var parameterTemplates={
     {label:'减速度阈值',value:'-3',unit:'m/s²',range:'-10~0m/s²'}
   ],
   '加速度剧烈突变':[
-    {label:'纵向加速度阈值',value:'3',unit:'m/s²',range:'0.5~10m/s²'},
-    {label:'横向加速度阈值',value:'2.5',unit:'m/s²',range:'0.5~10m/s²'},
+    {label:'纵向加速度绝对值阈值',value:'3',unit:'m/s²',range:'0.5~10m/s²'},
+    {label:'横向加速度绝对值阈值',value:'2.5',unit:'m/s²',range:'0.5~10m/s²'},
     {label:'持续时间',value:'2',unit:'s',range:'1~30s'}
   ],
   '超时停靠':[

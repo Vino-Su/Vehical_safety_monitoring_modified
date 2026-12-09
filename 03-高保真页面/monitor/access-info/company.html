@@ -99,8 +99,8 @@
         <div class="ant-form-item">
           <div class="ant-form-label"><span class="required">*</span>统一信用代码</div>
           <div class="ant-form-control">
-            <input class="ant-input" id="creditCode" placeholder="请输入18位统一社会信用代码" maxlength="18">
-            <div class="ant-form-error">请输入正确的18位统一社会信用代码</div>
+            <input class="ant-input" id="creditCode" placeholder="请输入统一社会信用代码">
+            <div class="ant-form-error">请输入统一社会信用代码</div>
           </div>
         </div>
         <div class="ant-form-item">
@@ -219,20 +219,44 @@
 const PAGE_ID='company';
 const subjectTypes = ['整车厂', '系统运营商', '零部件制造商', '互联网服务商', '科研院所/高校', '其他'];
 
-let companyData = [
-  {id:1, companyName:'A公司', creditCode:'91420600MA4F2X5K8T', subjectType:'系统运营商', registeredCapital:'5000', businessScope:'智能网联汽车测试商业化试点服务、自动驾驶技术研发与应用推广', capabilityDesc:'拥有完善的自动驾驶测试场地，具备L3-L4级自动驾驶车辆测试能力', contactAddress:'湖北省襄阳市高新区汽车工业园', contactPhone:'0710-3366888', contactEmail:'contact@zhixing.com', contactPerson:'张伟', contactMobile:'13812345678', licenseFile:'营业执照.pdf', registerTime:'2026-03-15 10:30'},
-  {id:2, companyName:'E公司', creditCode:'91420000176047888Y', subjectType:'整车厂', registeredCapital:'30000', businessScope:'新能源汽车整车制造、销售及售后服务', capabilityDesc:'具备完整的新能源汽车研发制造体系，拥有先进的智能网联汽车试验中心', contactAddress:'上海市嘉定区安亭镇', contactPhone:'021-33668899', contactEmail:'service@nio.com', contactPerson:'韩梅', contactMobile:'13987654321', licenseFile:'营业执照.pdf', registerTime:'2026-03-18 14:20'},
-  {id:3, companyName:'C公司', creditCode:'91440300715286438Q', subjectType:'互联网服务商', registeredCapital:'10000', businessScope:'自动驾驶技术研发、智能交通解决方案', capabilityDesc:'全球领先的自动驾驶技术提供商，具备完整的自动驾驶软硬件开发能力', contactAddress:'北京市海淀区上地十街', contactPhone:'010-59928888', contactEmail:'apollo@baidu.com', contactPerson:'王小明', contactMobile:'13611112222', licenseFile:'营业执照.pdf', registerTime:'2026-04-20 09:15'},
-  {id:4, companyName:'襄阳汽车零部件有限公司', creditCode:'91420600MA49C5RL2D', subjectType:'零部件制造商', registeredCapital:'8000', businessScope:'汽车零部件研发、生产与销售', capabilityDesc:'专注于智能网联汽车传感器、控制器的研发生产', contactAddress:'湖北省襄阳市襄州区', contactPhone:'0710-3566999', contactEmail:'sales@parts.com', contactPerson:'刘勇', contactMobile:'13733334444', licenseFile:'营业执照.pdf', registerTime:'2026-03-22 16:45'}
+const COMPANY_STORAGE_KEY = 'platform_company_data_v1';
+const SNAPSHOT_STORAGE_KEY = 'platform_company_snapshots_v1';
+
+const companySeedData = [
+  {id:1, companyName:'A公司', creditCode:'91420600MA4F2X5K8T', subjectType:'系统运营商', registeredCapital:'5000', businessScope:'智能网联汽车测试商业化试点服务、自动驾驶技术研发与应用推广', capabilityDesc:'拥有完善的自动驾驶测试场地，具备L3-L4级自动驾驶车辆测试能力', contactAddress:'湖北省襄阳市高新区汽车工业园', contactPhone:'0710-3366888', contactEmail:'contact@zhixing.com', contactPerson:'张伟', contactMobile:'13812345678', licenseFile:'营业执照.pdf', registerTime:'2026-10-15 10:30'},
+  {id:2, companyName:'E公司', creditCode:'91420000176047888Y', subjectType:'整车厂', registeredCapital:'30000', businessScope:'新能源汽车整车制造、销售及售后服务', capabilityDesc:'具备完整的新能源汽车研发制造体系，拥有先进的智能网联汽车试验中心', contactAddress:'上海市嘉定区安亭镇', contactPhone:'021-33668899', contactEmail:'service@nio.com', contactPerson:'韩梅', contactMobile:'13987654321', licenseFile:'营业执照.pdf', registerTime:'2026-10-12 14:20'},
+  {id:3, companyName:'C公司', creditCode:'91440300715286438Q', subjectType:'互联网服务商', registeredCapital:'10000', businessScope:'自动驾驶技术研发、智能交通解决方案', capabilityDesc:'全球领先的自动驾驶技术提供商，具备完整的自动驾驶软硬件开发能力', contactAddress:'北京市海淀区上地十街', contactPhone:'010-59928888', contactEmail:'apollo@baidu.com', contactPerson:'王小明', contactMobile:'13611112222', licenseFile:'营业执照.pdf', registerTime:'2026-10-09 09:15'},
+  {id:4, companyName:'襄阳汽车零部件有限公司', creditCode:'91420600MA49C5RL2D', subjectType:'零部件制造商', registeredCapital:'8000', businessScope:'汽车零部件研发、生产与销售', capabilityDesc:'专注于智能网联汽车传感器、控制器的研发生产', contactAddress:'湖北省襄阳市襄州区', contactPhone:'0710-3566999', contactEmail:'sales@parts.com', contactPerson:'刘勇', contactMobile:'13733334444', licenseFile:'营业执照.pdf', registerTime:'2026-10-06 16:45'}
 ];
 
-var companySnapshots = companyData.map(function(company) {
-  return [
-    {id:'ENT-' + String(company.id).padStart(4, '0') + '-S003', time:'2026-08-10 14:20', editor:'张伟', data:Object.assign({}, company)},
-    {id:'ENT-' + String(company.id).padStart(4, '0') + '-S002', time:'2026-07-18 09:35', editor:'李四', data:Object.assign({}, company, {contactPerson:company.id === 1 ? '李四' : company.contactPerson})},
-    {id:'ENT-' + String(company.id).padStart(4, '0') + '-S001', time:company.registerTime, editor:'王五', data:Object.assign({}, company)}
-  ];
-});
+function buildCompanySnapshots(list) {
+  return list.map(function(company) {
+    return [
+      {id:'ENT-' + String(company.id).padStart(4, '0') + '-S003', time:'2026-10-21 14:20', editor:'张伟', data:Object.assign({}, company)},
+      {id:'ENT-' + String(company.id).padStart(4, '0') + '-S002', time:'2026-10-18 09:35', editor:'李四', data:Object.assign({}, company, {contactPerson:company.id === 1 ? '李四' : company.contactPerson})},
+      {id:'ENT-' + String(company.id).padStart(4, '0') + '-S001', time:company.registerTime, editor:'王五', data:Object.assign({}, company)}
+    ];
+  });
+}
+
+// 浏览器本地持久化：刷新或重开页面后保留增删改结果；无数据时回退示例数据
+function readCompanyStorage(key) {
+  try {
+    var raw = localStorage.getItem(key);
+    if (!raw) return null;
+    var parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : null;
+  } catch (err) {
+    return null;
+  }
+}
+
+function writeCompanyStorage(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch (err) {}
+}
+
+let companyData = readCompanyStorage(COMPANY_STORAGE_KEY) || companySeedData.map(function(item) { return Object.assign({}, item); });
+var companySnapshots = readCompanyStorage(SNAPSHOT_STORAGE_KEY) || buildCompanySnapshots(companyData);
 
 // PRD 3.1.3：默认按登记时间倒序排列
 companyData.sort(function(a, b) { return new Date(b.registerTime.replace(/-/g, '/')) - new Date(a.registerTime.replace(/-/g, '/')); });
@@ -408,11 +432,52 @@ function closeAddModal() {
   document.getElementById('addModal').style.setProperty('display', 'none', 'important');
 }
 
+function getCurrentEditorName() {
+  var role = localStorage.getItem('platform_role') || 'admin';
+  var names = {
+    'public': '公众访客',
+    'enterprise': 'A公司',
+    'third-party': '第三方审核员',
+    'workgroup': '专班审核员',
+    'expert': '专家评审员',
+    'traffic': '交通审核员',
+    'admin': '系统管理员'
+  };
+  return names[role] || '系统管理员';
+}
+
+function findCompanySnapshotGroup(id) {
+  return companySnapshots.filter(function(group) {
+    return group.length > 0 && group[0].data.id === id;
+  })[0];
+}
+
+// PRD 3.1.7：新增登记、保存编辑时自动生成只读快照
+function appendCompanySnapshot(company, time) {
+  var group = findCompanySnapshotGroup(company.id);
+  if (!group) {
+    group = [];
+    companySnapshots.push(group);
+  }
+  var prefix = 'ENT-' + String(company.id).padStart(4, '0') + '-S';
+  var maxSeq = 0;
+  group.forEach(function(snapshot) {
+    var seq = parseInt(snapshot.id.slice(prefix.length), 10);
+    if (!isNaN(seq) && seq > maxSeq) maxSeq = seq;
+  });
+  group.unshift({
+    id: prefix + String(maxSeq + 1).padStart(3, '0'),
+    time: time,
+    editor: getCurrentEditorName(),
+    data: Object.assign({}, company)
+  });
+}
+
 function validateForm() {
   var isValid = true;
   var checks = [
     {id:'companyName', regex:/.+/, msg:'请输入公司名称'},
-    {id:'creditCode', regex:/^[A-Z0-9]{18}$/i, msg:'请输入正确的18位统一社会信用代码'},
+    {id:'creditCode', regex:/.+/, msg:'请输入统一社会信用代码'},
     {id:'contactPerson', regex:/.+/, msg:'请输入联系人'},
     {id:'contactMobile', regex:/^1[3-9]\d{9}$/, msg:'请输入正确的11位手机号码'}
   ];
@@ -498,14 +563,21 @@ function saveCompany() {
   };
   if (editingId) {
     var index = companyData.findIndex(function(item) { return item.id === editingId; });
-    if (index !== -1) companyData[index] = Object.assign({}, companyData[index], formData);
+    if (index !== -1) {
+      companyData[index] = Object.assign({}, companyData[index], formData);
+      appendCompanySnapshot(companyData[index], timeStr);
+    }
   } else {
     var newId = companyData.length > 0 ? Math.max.apply(null, companyData.map(function(d) { return d.id; })) + 1 : 1;
     var newItem = Object.assign({id: newId, registerTime: timeStr}, formData);
     companyData.unshift(newItem);
+    appendCompanySnapshot(newItem, timeStr);
     // 保持倒序
     companyData.sort(function(a, b) { return new Date(b.registerTime.replace(/-/g, '/')) - new Date(a.registerTime.replace(/-/g, '/')); });
   }
+  // 持久化企业数据与信息快照
+  writeCompanyStorage(COMPANY_STORAGE_KEY, companyData);
+  writeCompanyStorage(SNAPSHOT_STORAGE_KEY, companySnapshots);
   closeAddModal();
   if (pager) pager.reset();
   renderTable();
@@ -515,7 +587,7 @@ function saveCompany() {
 function openDetailModal(id) {
   var data = companyData.find(function(item) { return item.id === id; });
   if (!data) return;
-  var snapshots = companySnapshots.filter(function(group) { return group[0].data.id === id; })[0] || [];
+  var snapshots = findCompanySnapshotGroup(id) || [];
   var html = '<div id="company-detail-content">' + companySnapshotMeta(snapshots[0]) +
     '<div class="ant-descriptions-row"><div class="ant-descriptions-label">公司名称</div><div class="ant-descriptions-value">' + data.companyName + '</div></div>' +
     '<div class="ant-descriptions-row"><div class="ant-descriptions-label">统一信用代码</div><div class="ant-descriptions-value">' + data.creditCode + '</div><div class="ant-descriptions-label">申请主体类型</div><div class="ant-descriptions-value">' + data.subjectType + '</div></div>' +
@@ -548,7 +620,7 @@ function companySnapshotMeta(item) {
 }
 
 function showCompanySnapshots(id) {
-  var snapshots = companySnapshots.filter(function(group) { return group[0].data.id === id; })[0] || [];
+  var snapshots = findCompanySnapshotGroup(id) || [];
   var html = '<div class="text-sm text-[#00000073] mb-4">仅展示该企业每次信息保存时生成的只读快照。</div><div style="overflow-x:auto"><table class="ant-table"><thead><tr><th>快照编号</th><th>快照时间</th><th>修改人</th><th>操作</th></tr></thead><tbody>' + snapshots.map(function(item) {
     return '<tr><td>' + item.id + '</td><td>' + item.time + '</td><td>' + item.editor + '</td><td><button class="ant-btn-link" onclick="showCompanySnapshotDetail(' + id + ', \'' + item.id + '\')">查看</button></td></tr>';
   }).join('') + '</tbody></table></div>';
@@ -556,7 +628,7 @@ function showCompanySnapshots(id) {
 }
 
 function showCompanySnapshotDetail(id, snapshotId) {
-  var snapshots = companySnapshots.filter(function(group) { return group[0].data.id === id; })[0] || [];
+  var snapshots = findCompanySnapshotGroup(id) || [];
   var item = snapshots.filter(function(snapshot) { return snapshot.id === snapshotId; })[0];
   if (!item) return;
   var data = item.data;
@@ -580,7 +652,12 @@ function deleteCompany(id) {
   // PRD 附录 A.2 标准删除确认文案
   if (confirm('确定要删除该记录吗？删除后不可恢复。')) {
     companyData = companyData.filter(function(item) { return item.id !== id; });
+    companySnapshots = companySnapshots.filter(function(group) {
+      return !(group.length > 0 && group[0].data.id === id);
+    });
     selectedIds.delete(id);
+    writeCompanyStorage(COMPANY_STORAGE_KEY, companyData);
+    writeCompanyStorage(SNAPSHOT_STORAGE_KEY, companySnapshots);
     renderTable();
     showToast('删除成功', '#52c41a');
   }
